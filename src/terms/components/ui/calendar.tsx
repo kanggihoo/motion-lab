@@ -10,6 +10,24 @@ import { Button } from "@terms/components/ui/button"
 import { buttonVariants } from "./button-variants"
 import { ChevronLeftIcon, ChevronRightIcon, ChevronDownIcon } from "lucide-react"
 
+// 컴포넌트를 렌더링 안에서 만들면 부모가 다시 렌더링될 때마다 타입이 바뀌어 달력 전체가 remount된다.
+// remount되면 키보드 포커스와 진행 중인 클릭이 사라지므로 모듈 최상위에 둔다.
+const CalendarRoot: NonNullable<React.ComponentProps<typeof DayPicker>["components"]>["Root"] = ({ className, rootRef, ...props }) => (
+  <div data-slot="calendar" ref={rootRef} className={cn(className)} {...props} />
+)
+
+const CalendarChevron: NonNullable<React.ComponentProps<typeof DayPicker>["components"]>["Chevron"] = ({ className, orientation, ...props }) => {
+  if (orientation === "left") return <ChevronLeftIcon className={cn("size-4", className)} {...props} />
+  if (orientation === "right") return <ChevronRightIcon className={cn("size-4", className)} {...props} />
+  return <ChevronDownIcon className={cn("size-4", className)} {...props} />
+}
+
+const CalendarWeekNumber: NonNullable<React.ComponentProps<typeof DayPicker>["components"]>["WeekNumber"] = ({ children, ...props }) => (
+  <td {...props}>
+    <div className="flex size-(--cell-size) items-center justify-center text-center">{children}</div>
+  </td>
+)
+
 function Calendar({
   className,
   classNames,
@@ -132,43 +150,10 @@ function Calendar({
         ...classNames,
       }}
       components={{
-        Root: ({ className, rootRef, ...props }) => {
-          return (
-            <div
-              data-slot="calendar"
-              ref={rootRef}
-              className={cn(className)}
-              {...props}
-            />
-          )
-        },
-        Chevron: ({ className, orientation, ...props }) => {
-          if (orientation === "left") {
-            return (
-              <ChevronLeftIcon className={cn("size-4", className)} {...props} />
-            )
-          }
-
-          if (orientation === "right") {
-            return (
-              <ChevronRightIcon className={cn("size-4", className)} {...props} />
-            )
-          }
-
-          return (
-            <ChevronDownIcon className={cn("size-4", className)} {...props} />
-          )
-        },
+        Root: CalendarRoot,
+        Chevron: CalendarChevron,
         DayButton: CalendarDayButton,
-        WeekNumber: ({ children, ...props }) => {
-          return (
-            <td {...props}>
-              <div className="flex size-(--cell-size) items-center justify-center text-center">
-                {children}
-              </div>
-            </td>
-          )
-        },
+        WeekNumber: CalendarWeekNumber,
         ...components,
       }}
       {...props}
