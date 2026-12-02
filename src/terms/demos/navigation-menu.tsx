@@ -1,4 +1,5 @@
-import { Fragment, useRef, useState, type KeyboardEvent } from 'react'
+import { BellIcon, HomeIcon, SearchIcon, UserIcon } from 'lucide-react'
+import { Fragment, useId, useRef, useState, type KeyboardEvent } from 'react'
 import { Button } from '@terms/components/ui/button'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@terms/components/ui/dropdown-menu'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@terms/components/ui/tabs'
@@ -287,4 +288,97 @@ export function ToolbarDemo() {
     </div>
     <p className={`rounded border bg-white p-3 ${tools[align]?.[1]}`}>현재 정렬 · {tools[align]?.[0]}</p>
   </div>
+}
+
+const destinations = [
+  { name: '홈', icon: HomeIcon, body: '오늘의 요약과 최근 활동입니다.', badge: 0 },
+  { name: '검색', icon: SearchIcon, body: '찾고 싶은 항목을 검색합니다.', badge: 0 },
+  { name: '알림', icon: BellIcon, body: '새 알림 3개가 있습니다.', badge: 3 },
+  { name: '내 정보', icon: UserIcon, body: '계정과 설정을 관리합니다.', badge: 0 },
+] as const
+
+type NavMode = 'sidebar' | 'rail' | 'bottom'
+
+function MiniNav({ mode, active, onSelect, label }: { mode: NavMode; active: number; onSelect: (index: number) => void; label: string }) {
+  const bottom = mode === 'bottom'
+  return (
+    <nav aria-label={label} className={bottom ? 'flex border-t bg-white' : `flex flex-col gap-1 border-r bg-slate-50 p-2 ${mode === 'rail' ? 'w-20 items-center' : 'w-44'}`}>
+      {destinations.map(({ name, icon: Icon, badge }, index) => {
+        const current = index === active
+        return (
+          <button key={name} type="button" aria-current={current ? 'page' : undefined} onClick={() => onSelect(index)}
+            className={`relative flex items-center gap-1 rounded-md px-2 py-2 outline-none focus-visible:ring-2 focus-visible:ring-indigo-700 ${bottom ? 'flex-1 flex-col text-xs' : mode === 'rail' ? 'w-full flex-col text-xs' : 'w-full'} ${current ? 'bg-indigo-100 font-bold text-indigo-950' : 'text-slate-700 hover:bg-slate-100'}`}>
+            <Icon className="size-4" aria-hidden />
+            <span>{name}{current ? ' ●' : ''}</span>
+            {badge > 0 ? <span className="absolute top-1 right-2 rounded-full bg-red-700 px-1.5 text-[10px] leading-4 text-white" aria-label={`알림 ${badge}개`}>{badge}</span> : null}
+          </button>
+        )
+      })}
+    </nav>
+  )
+}
+
+function MiniApp({ mode, active, onSelect, label }: { mode: NavMode; active: number; onSelect: (index: number) => void; label: string }) {
+  const content = (
+    <main className="min-h-28 flex-1 space-y-1 p-3">
+      <h5 className="font-semibold">{destinations[active]?.name}</h5>
+      <p>{destinations[active]?.body}</p>
+    </main>
+  )
+  return (
+    <div className={`overflow-hidden rounded-lg border border-slate-200 bg-white ${mode === 'bottom' ? 'flex flex-col' : 'flex'}`}>
+      {mode === 'bottom' ? <>{content}<MiniNav mode={mode} active={active} onSelect={onSelect} label={label} /></> : <><MiniNav mode={mode} active={active} onSelect={onSelect} label={label} />{content}</>}
+    </div>
+  )
+}
+
+const modeLabel: Record<NavMode, string> = { sidebar: 'Sidebar Layout · 아이콘 + 라벨', rail: 'Navigation Rail · 세로 아이콘 막대', bottom: 'Bottom Tab Bar · 하단 탭' }
+
+export function NavigationRailDemo() {
+  const [width, setWidth] = useState(720)
+  const [active, setActive] = useState(0)
+  const id = useId()
+  const mode: NavMode = width >= 960 ? 'sidebar' : width >= 560 ? 'rail' : 'bottom'
+  return (
+    <div className="space-y-3">
+      <label className="flex items-center justify-between gap-2" htmlFor={id}>
+        <span>미니 화면 폭</span><output htmlFor={id} className="font-mono tabular-nums">{width} px</output>
+      </label>
+      <input id={id} type="range" min={320} max={1200} step={16} value={width} onChange={(event) => setWidth(event.currentTarget.valueAsNumber)} className="block w-full accent-indigo-700" />
+      <output className="block font-semibold">현재 탐색 · {modeLabel[mode]}</output>
+      <MiniApp mode={mode} active={active} onSelect={setActive} label="Navigation Rail 데모 탐색" />
+    </div>
+  )
+}
+
+export function SkipLinkDemo() {
+  const main = useRef<HTMLElement>(null)
+  const [arrived, setArrived] = useState(false)
+  return (
+    <div className="space-y-2">
+      <Button variant="outline" size="sm" onClick={() => setArrived(false)}>여기서 시작 (이 버튼 다음에 Tab)</Button>
+      <div className="relative overflow-hidden rounded-lg border border-slate-200 bg-white">
+        <a href="#demo-skip-main" className="sr-only rounded bg-indigo-700 px-3 py-2 text-white focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-10"
+          onClick={(event) => { event.preventDefault(); main.current?.focus(); setArrived(true) }}>본문으로 건너뛰기</a>
+        <header className="flex flex-wrap gap-2 border-b bg-slate-50 p-2" aria-label="사이트 헤더">
+          {['홈', '제품', '가격', '블로그', '문의'].map((item) => <a key={item} href={`#demo-skip-${item}`} className="term-link" onClick={(event) => event.preventDefault()}>{item}</a>)}
+        </header>
+        <main id="demo-skip-main" ref={main} tabIndex={-1} onBlur={() => setArrived(false)}
+          className="p-3 outline-none focus-visible:ring-2 focus-visible:ring-indigo-700 focus-visible:ring-inset">
+          <h5 className="font-semibold">본문</h5>
+          <p>{arrived ? '본문에 포커스가 있습니다. 메뉴 5개를 건너뛰었습니다.' : 'Tab을 한 번 누르면 좌측 상단에 건너뛰기 링크가 나타납니다. Enter를 누르세요.'}</p>
+        </main>
+      </div>
+    </div>
+  )
+}
+
+export function BottomTabBarDemo() {
+  const [active, setActive] = useState(0)
+  return (
+    <div className="mx-auto max-w-xs space-y-2">
+      <MiniApp mode="bottom" active={active} onSelect={setActive} label="Bottom Tab Bar 데모 탐색" />
+      <output className="block">활성 탭 · <strong>{destinations[active]?.name}</strong> (알림 뱃지 3)</output>
+    </div>
+  )
 }

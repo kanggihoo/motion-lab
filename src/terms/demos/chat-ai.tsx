@@ -1,8 +1,9 @@
 import { Popover, PopoverContent, PopoverTitle, PopoverTrigger } from "@terms/components/ui/popover"
 import { Textarea } from "@terms/components/ui/textarea"
 
-import { useEffect, useState } from 'react'
-import { InfoIcon } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+import { InfoIcon, TriangleAlertIcon } from 'lucide-react'
+import { Kbd } from '@terms/components/ui/kbd'
 import { AttachmentPreview, MessageRows, StreamingMessages, TracePreview, UploadFailure, type ChatRow, type UploadState } from '@terms/components/ChatPreviews'
 import { Bubble, BubbleContent, BubbleGroup, BubbleReactions } from '@terms/components/ui/bubble'
 import { Button } from '@terms/components/ui/button'
@@ -253,4 +254,154 @@ export function CitationDemo() {
       </PopoverContent>
     </Popover>
   </p>
+}
+
+type ApprovalState = 'idle' | 'pending_approval' | 'approved' | 'rejected'
+
+const recipients = ['kim@example.com', 'lee@example.com', 'park@example.com']
+
+export function ToolApprovalDemo() {
+  const [state, setState] = useState<ApprovalState>('idle')
+  const [done, setDone] = useState(false)
+  const card = useRef<HTMLDivElement>(null)
+  useEffect(() => { if (state === 'pending_approval') card.current?.focus() }, [state])
+  useEffect(() => {
+    if (state !== 'approved') return
+    const timer = window.setTimeout(() => setDone(true), 900)
+    return () => window.clearTimeout(timer)
+  }, [state])
+  function reset() { setState('idle'); setDone(false) }
+  return <div className="space-y-3">
+    <p className="rounded border bg-white p-2">사용자 · 오늘 회의 후속 메일을 팀에 보내 줘.</p>
+    {state === 'idle' && <Button onClick={() => setState('pending_approval')}>에이전트 실행</Button>}
+    {state === 'pending_approval' && <div ref={card} tabIndex={-1} role="group" aria-labelledby="tool-approval-title"
+      className="space-y-2 rounded-lg border-2 border-amber-700 bg-white p-3 outline-none focus-visible:ring-2 focus-visible:ring-indigo-700">
+      <strong id="tool-approval-title" className="flex items-center gap-1"><TriangleAlertIcon className="size-4 text-amber-700" aria-hidden /> 도구 호출 승인 필요 · send_email</strong>
+      <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1">
+        <dt>대상</dt><dd>{recipients.join(', ')}</dd>
+        <dt>제목</dt><dd>회의 후속 안내</dd>
+        <dt>본문</dt><dd>오늘 논의한 세 가지 결정 사항을 정리했습니다…</dd>
+      </dl>
+      <p className="font-semibold text-red-800">⚠ 되돌릴 수 없는 작업입니다. 발송하면 취소할 수 없습니다.</p>
+      <div className="flex gap-2"><Button onClick={() => setState('approved')}>승인하고 3건 발송</Button><Button variant="outline" onClick={() => setState('rejected')}>거절</Button></div>
+    </div>}
+    <output className="block" aria-live="polite">
+      상태 · <code>{state}</code>
+      {state === 'approved' && (done ? ' · ✓ 이메일 3건을 보냈습니다.' : ' · 실행 중…')}
+      {state === 'rejected' && ' · 거절했습니다. 에이전트가 발송 없이 초안만 남깁니다.'}
+    </output>
+    {(state === 'approved' || state === 'rejected') && <Button size="sm" variant="outline" onClick={reset}>처음부터 다시</Button>}
+  </div>
+}
+
+const canvasParagraphs = [
+  { before: '이 제품은 팀의 일을 돕는 도구입니다.', after: '이 제품은 팀의 작업을 한곳에 모아 줍니다.' },
+  { before: '많은 기능이 있어서 여러 가지를 할 수 있고 편리합니다.', after: '작업 공유, 일정 관리, 알림을 하나로 제공합니다.' },
+  { before: '지금 시작해 보시길 바랍니다.', after: '무료로 시작해 보세요.' },
+]
+
+export function CanvasSplitViewDemo() {
+  const [selected, setSelected] = useState(1)
+  const [edited, setEdited] = useState<Record<number, boolean>>({})
+  const [log, setLog] = useState<string[]>(['문서 초안을 작성했어요.'])
+  function refine() {
+    setEdited((state) => ({ ...state, [selected]: true }))
+    setLog((items) => [...items, `${selected + 1}번 문단을 다듬었어요.`])
+  }
+  function restore() {
+    setEdited((state) => ({ ...state, [selected]: false }))
+    setLog((items) => [...items, `${selected + 1}번 문단을 원래대로 되돌렸어요.`])
+  }
+  return <div className="@container">
+    <div className="grid gap-3 @md:grid-cols-2">
+      <section aria-label="채팅" className="space-y-2 rounded-lg border bg-slate-50 p-2">
+        <div role="log" className="max-h-32 space-y-1 overflow-y-auto">{log.map((text, i) => <p key={i} className="rounded bg-white p-2">AI · {text}</p>)}</div>
+        <p>선택 대상 · <strong>{selected + 1}번 문단</strong></p>
+        <div className="flex flex-wrap gap-2">
+          <Button size="sm" onClick={refine} disabled={edited[selected]}>문단 다듬어 줘</Button>
+          <Button size="sm" variant="outline" onClick={restore} disabled={!edited[selected]}>되돌리기</Button>
+        </div>
+      </section>
+      <section aria-label="문서" className="space-y-1 rounded-lg border bg-white p-2">
+        {canvasParagraphs.map((paragraph, index) => {
+          const isSelected = index === selected
+          const isEdited = edited[index]
+          return <button key={index} type="button" aria-pressed={isSelected} onClick={() => setSelected(index)}
+            className={`block w-full rounded border-2 p-2 text-left transition-colors duration-300 ${isSelected ? 'border-indigo-700' : 'border-transparent'} ${isEdited ? 'bg-amber-100' : ''}`}>
+            <span className="mr-1 font-mono text-slate-500">{index + 1}</span>{isEdited ? paragraph.after : paragraph.before}
+            {isEdited && <span className="ml-1 font-semibold text-amber-900">● 수정됨</span>}
+          </button>
+        })}
+      </section>
+    </div>
+  </div>
+}
+
+const sentences = [
+  { id: 0, text: '우리 서비스는 사용자가 여러 가지 일을 한꺼번에 처리할 수 있도록 도와주는 아주 편리한 도구입니다.', refined: '우리 서비스는 여러 작업을 한 번에 처리하게 해 줍니다.' },
+  { id: 1, text: '지금 바로 시작해 보시기를 강력히 추천드립니다.', refined: '지금 시작해 보세요.' },
+]
+
+export function InlineAiDemo() {
+  const [texts, setTexts] = useState(sentences.map((s) => s.text))
+  const [picked, setPicked] = useState<number | null>(null)
+  const [prompt, setPrompt] = useState<string | null>(null)
+  const [preview, setPreview] = useState(false)
+  const editor = useRef<HTMLDivElement>(null)
+
+  function readSelection() {
+    const selection = window.getSelection()
+    if (!selection || selection.isCollapsed || !editor.current?.contains(selection.anchorNode)) return
+    const holder = (selection.anchorNode instanceof Element ? selection.anchorNode : selection.anchorNode?.parentElement)?.closest('[data-sentence]')
+    const index = holder ? Number(holder.getAttribute('data-sentence')) : NaN
+    if (!Number.isNaN(index)) setPicked(index)
+  }
+  function selectSentence(index: number) {
+    const node = editor.current?.querySelector(`[data-sentence="${index}"]`)
+    if (!node) return
+    const range = document.createRange()
+    range.selectNodeContents(node)
+    const selection = window.getSelection()
+    selection?.removeAllRanges()
+    selection?.addRange(range)
+    setPicked(index)
+  }
+  function openPrompt() {
+    if (picked === null) return
+    setPrompt('더 간결하게')
+    setPreview(false)
+  }
+  function apply() {
+    if (picked === null) return
+    setTexts((items) => items.map((text, i) => i === picked ? sentences[i]!.refined : text))
+    setPrompt(null)
+    setPreview(false)
+    setPicked(null)
+  }
+  const current = picked === null ? null : sentences[picked]
+  return <div className="space-y-2" onKeyDown={(event) => { if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'j') { event.preventDefault(); openPrompt() } }}>
+    <div className="flex flex-wrap gap-2">
+      {sentences.map((s) => <Button key={s.id} size="sm" variant="outline" onClick={() => selectSentence(s.id)}>문장 {s.id + 1} 선택</Button>)}
+      <Button size="sm" disabled={picked === null} onClick={openPrompt}>AI로 다듬기 <Kbd>⌘J</Kbd></Button>
+    </div>
+    <div ref={editor} className="space-y-2 rounded-lg border bg-white p-3" onMouseUp={readSelection} onKeyUp={readSelection}
+     >
+      <p tabIndex={0} aria-label="편집할 본문. 문장을 선택하고 Ctrl 또는 Command와 J를 누르세요.">
+        {texts.map((text, i) => <span key={i} data-sentence={i} className={picked === i ? 'bg-indigo-100' : ''}>{text}{' '}</span>)}
+      </p>
+      {prompt !== null && current && <div className="space-y-2 rounded border border-indigo-700 bg-slate-50 p-2">
+        <form className="flex gap-2" onSubmit={(event) => { event.preventDefault(); setPreview(true) }}>
+          <input aria-label="AI에게 요청" className="min-w-0 flex-1 rounded border bg-white px-2" value={prompt} onChange={(event) => setPrompt(event.target.value)} autoFocus />
+          <Button type="submit" size="sm">생성</Button>
+          <Button type="button" size="sm" variant="outline" onClick={() => setPrompt(null)}>취소</Button>
+        </form>
+        {preview && <div className="space-y-1">
+          <p><del className="text-red-800">− {texts[current.id]}</del></p>
+          <p className="font-semibold text-emerald-900">＋ {current.refined}</p>
+          <Button size="sm" onClick={apply}>적용</Button>
+        </div>}
+      </div>}
+    </div>
+    <output className="block">{picked === null ? '문장을 드래그하거나 위 버튼으로 선택하세요.' : `문장 ${picked + 1} 선택됨`}</output>
+  </div>
 }
