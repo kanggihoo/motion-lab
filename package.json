@@ -9,6 +9,7 @@
     "lint": "oxlint",
     "preview": "vite preview",
     "check": "node scripts/check-sim.ts && node scripts/check-contrast.ts",
+    "check:terms": "node scripts/check-terms.ts",
     "test": "vitest run",
     "test:e2e": "playwright test"
   },

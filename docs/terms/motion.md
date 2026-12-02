@@ -6,10 +6,10 @@
 |---|---|---|
 | Basics | Fade, Slide, Scale | 3 |
 | Timing & Sequence | Easing, Spring, Bounce, Duration / Delay, Stagger, Loop, Keyframe, Timeline | 8 |
-| Text & Graphic | Typewriter, Text Scramble, Split Text, Count-up, Line Drawing, Morphing, Marquee, Motion Path | 8 |
+| Text & Graphic | Typewriter, Text Scramble, Split Text, Count-up, Line Drawing, Morphing, Marquee, Motion Path, Mask Reveal, Blur-in, Animated Highlight, Rotating Words | 12 |
 | Scroll | Scroll Reveal, Scroll Scrub, Pin, Scrollytelling, Parallax Scrolling, Scroll Snap, Pinned Horizontal Scroll | 7 |
 | Transition | Page Transition, Shared Element Transition | 2 |
-| Pointer & Event | Magnetic Button, Custom Cursor, 3D Tilt, Confetti | 4 |
+| Pointer & Event | Magnetic Button, Custom Cursor, 3D Tilt, Confetti, Shake on Error | 5 |
 
 
 **이 섹션 데모의 공통점**
@@ -163,6 +163,38 @@
 - **구현**: GSAP MotionPathPlugin, CSS `offset-path`
 - **관계**: 영상의 카메라 패스와 같은 개념(Camera 섹션의 공통 개념)
 
+### Mask Reveal *(추가)*
+- **무엇**: 투명도로 흐리게 나타나는 대신, 보이지 않는 가림막(마스크) 경계 뒤에서 글자나 이미지가 미끄러져 나오며 드러나는 효과다.
+- **데모**: "다시 재생"을 누르면 제목 두 줄이 각 줄의 `overflow: hidden` 마스크 아래에서 위로 깔끔하게 솟아오른다. `clip-path` 방식과 `overflow: hidden` 방식을 전환해 비교한다.
+- **요청 예문**: "히어로 제목이 각 줄의 바닥 마스크를 뚫고 올라오는 Mask Reveal로 0.6초 동안 등장."
+- **구현**: 부모 요소에 `overflow: hidden` + 자식 `translateY(100%) → 0`, 또는 `clip-path: inset(0 0 100% 0) → inset(0 0 0 0)`
+- **관계**: Split Text(글자·단어 단위 분리)와 결합해 많이 쓰인다. 별칭: Clip Reveal
+- **출처**: [MDN clip-path](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/clip-path)
+
+### Blur-in *(추가)*
+- **무엇**: 흐릿한 초점(`blur`) 상태에서 서서히 초점이 맞으며 또렷하게 나타나는 등장 모션이다.
+- **데모**: "다시 재생"을 누르면 카드 제목과 설명이 `blur(12px) + opacity: 0`에서 선명한 상태로 0.5초 동안 전환된다.
+- **요청 예문**: "랜딩 핵심 문구가 0.5초 동안 Blur-in으로 초점이 맞으며 나타나게 해 줘."
+- **구현**: CSS `filter: blur()` + `opacity` + `translateY`, GSAP `fromTo` (`filter` 애니메이션은 넓은 영역에 남용하면 GPU 비용이 크므로 텍스트·소형 요소에 제한)
+- **관계**: Fade의 변형. `UI · Blur-up Image`(네트워크 로딩 중 저해상도 프리뷰)와 표현은 닮았지만 목적은 순수 등장 연출이다
+- **출처**: [MDN filter: blur()](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/filter)
+
+### Animated Highlight *(추가)*
+- **무엇**: 문장 속 핵심 구절 뒤로 형광펜을 그은 듯 색상 막대나 밑줄이 왼쪽에서 오른쪽으로 칠해지는 강조 모션이다.
+- **데모**: "다시 재생" 또는 스크롤 진입 시 문장의 핵심 단어 뒤로 노란 형광펜 배경이 `0.4s ease-out`으로 왼쪽부터 채워진다.
+- **요청 예문**: "본문의 핵심 문구 뒤에 왼쪽에서 오른쪽으로 칠해지는 Animated Highlight 효과를 넣어 줘."
+- **구현**: `linear-gradient` + `background-size: 0% 100% → 100% 100%`, 또는 SVG `DrawSVGPlugin` 밑줄
+- **관계**: Line Drawing의 텍스트 강조 응용
+- **출처**: [MDN background-size](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/background-size)
+
+### Rotating Words *(추가)*
+- **무엇**: 문장 안의 고정된 한 자리에서 여러 단어가 차례대로 위아래로 교체되며 돌아가는 히어로 텍스트 모션이다.
+- **데모**: `"더 빠르게 [설계 / 구현 / 배포]하세요"` 문장에서 대괄호 자리의 단어가 버튼 클릭 또는 일정 간격으로 위로 밀려 나가고 다음 단어가 들어온다. 일시정지 버튼을 둔다.
+- **요청 예문**: "히어로 헤드라인의 동사 부분만 3개 단어가 세로로 번갈아 바뀌는 Rotating Words로 만들어 줘."
+- **구현**: 고정 높이 `overflow: hidden` 인라인 박스 + `translateY` + `opacity` 순환, 스크린리더를 위해 전체 단어 목록을 정적으로 읽히게 하거나 `aria-live` 과다 알림 방지
+- **관계**: Mask Reveal의 반복 순환형. 별칭: Word Rotator, Flip Text
+- **출처**: [W3C WCAG 2.2.2 Pause, Stop, Hide](https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html)
+
 ---
 
 ## Scroll — 스크롤이 시작 조건
@@ -273,3 +305,11 @@
 - **데모**: "첫 결제 완료" 버튼을 누르면 상단에서 2초 동안 confetti가 터진다.- **요청 예문**: "첫 결제가 끝나면 화면 상단에서 2초간 Confetti."
 - **구현**: SVG/DOM 입자 수십 개 + GSAP(무작위 `x`·`y`·`rotation`). 라이브러리는 `AGENTS.md` 허용 표 밖이라 직접 만든다
 - **관계**: 포인터가 아니라 *사건*이 시작 조건이다. 그래서 범주 이름이 "Pointer & Event"다
+
+### Shake on Error *(추가)*
+- **무엇**: 잘못된 비밀번호 입력이나 검증 실패 시 입력창이나 버튼을 좌우로 짧게 흔들어 오류를 즉각 알리는 피드백 모션이다.
+- **데모**: 빈 입력칸이나 틀린 코드를 넣고 "확인"을 누르면 입력창이 0.4초 동안 좌우로 3번 흔들리며 아래에 오류 메시지가 뜬다.
+- **요청 예문**: "로그인 실패 시 비밀번호 입력창이 0.4초 동안 좌우로 흔들리는 Shake on Error를 넣어 줘."
+- **구현**: `@keyframes shake { 0%, 100% { translateX(0) } 25% { translateX(-6px) } 75% { translateX(6px) } }` 또는 GSAP `x` 키프레임 시퀀스
+- **관계**: `UI · Error State`와 `UI · Micro-interaction`의 모션 표현. 색이나 흔들림뿐 아니라 텍스트 오류 메시지(`aria-invalid`)를 반드시 함께 쓴다
+- **출처**: [MDN @keyframes](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@keyframes)

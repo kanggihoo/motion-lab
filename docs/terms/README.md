@@ -14,14 +14,15 @@
 
 | 섹션 | 파일 | 다루는 것 | 카드 수 |
 |---|---|---|---|
-| UI | [ui.md](ui.md) | 어떤 화면과 상태를 만드는가 | 91 |
-| Motion | [motion.md](motion.md) | 무엇이 언제 어떻게 움직이는가 | 32 |
-| Style | [style.md](style.md) | 화면이 어떤 시각 규칙을 따르는가 | 5 |
+| UI | [ui.md](ui.md) | 어떤 화면과 상태를 만드는가 | 129 |
+| Motion | [motion.md](motion.md) | 무엇이 언제 어떻게 움직이는가 | 37 |
+| Style | [style.md](style.md) | 화면이 어떤 시각 규칙과 스타일을 따르는가 | 15 |
+| UX | [ux.md](ux.md) | 사람이 화면을 보고 고르고 기억하는 원리 | 12 |
 | Camera | [camera.md](camera.md) | 촬영할 때 무엇을 어떻게 담는가(무브·앵글·렌즈) | 26 |
 | Edit | [edit.md](edit.md) | 숏을 어떻게 잇고 시간의 흐름을 어떻게 바꾸는가 | 20 |
 | Look | [look.md](look.md) | 완성 화면의 색·빛·질감 | 7 |
 
-합계 181장. 출발점은 영상 3편의 용어 98개(1탄 UI 24 + 2탄 Motion 24 + 3탄 영상 기법 50)다.
+합계 246장. 출발점은 영상 3편의 용어 98개(1탄 UI 24 + 2탄 Motion 24 + 3탄 영상 기법 50)다.
 
 **섹션을 새로 붙이는 방법**: 파일 하나(`camera.md`)를 만들고 이 표에 한 줄을 추가한다. 다른 섹션과 개념이 겹치면 카드의 "관계" 줄에 적는다(아래 연결 메모 참고).
 
@@ -89,7 +90,7 @@
 | Reverse (3탄) | 카드 없음. 검색하면 Motion · Timeline(`tl.reverse()`)으로 안내 | Rotate와 같은 기준("거꾸로 재생"은 이름 없이도 같은 요청). `Timeline` 카드에 이미 `tl.reverse()`가 들어 있다 |
 | Zoom In, Slow Motion (3탄) | 제외 (2026-11-23) | 이미 아는 용어. 단 Dolly In·Crash Zoom·Dolly Zoom·Speed Ramp·Bullet Time 등의 비교 기준이라 관계 줄과 검색어로 연결한다 |
 
-**후속 후보**(기준은 통과하지만 1차 목록 밖): Mask / Clip Reveal(가려졌다 드러남, Split Text와 다른 방식), Shake(입력 오류 시 좌우 흔들림).
+**후속 후보 처리 완료 (2026-12-02)**: 기존 보류 중이던 Mask / Clip Reveal(`Mask Reveal`)과 Shake(`Shake on Error`)를 `motion.md`에 정식 편입했다.
 
 ## 영상 48개의 처분
 
@@ -157,3 +158,4 @@
 - 2026-11-22: `style.md`에서 출처를 모두 삭제했다(사용자 결정). 위 규칙 2의 "출처 필수"는 Style 섹션에 적용하지 않는다.
 - 2026-11-23: agy·Claude(`opus`, effort `medium`) 토의(6턴)로 3탄 영상 50개의 `camera.md`·`edit.md`·`look.md` 3파일 분리, 표제·정의 보정, 신규 7장 추가를 합의했다. 사용자 결정으로 이미 아는 2장(`Zoom In`, `Slow Motion`)을 제외해 53장(전체 182장)으로 확정했다. 토의 원본은 `.herdr-discuss/20261123-1922-video-terms/summary.md`에 있다.
 - 2026-11-24: Motion·Camera·Edit·Look의 reduced motion 대응을 나중으로 미루고 Reduced Motion 카드를 제거했다(사용자 결정). 전체 181장.
+- 2026-12-02: `ui-pattern-atlas` 523개 검토 후 UI +38장(Empty/Error 시나리오 탭 흡수 포함, Icon Names 통합 1장), Motion +5장, Style 디자인 스타일 +10장, UX 핵심 법칙 신규 섹션(`ux.md`) 12장을 추가해 총 246장으로 확정했다(사용자 결정). 타이포 장식 스타일(26)·도메인 특화 화면·개별 차트·UX 리서치는 제외했다.

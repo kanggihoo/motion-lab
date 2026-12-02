@@ -4,15 +4,16 @@
 
 | 범주 | 다루는 것 | 카드 | 수 |
 |---|---|---|---|
-| Layout | 페이지 뼈대와 영역 배치 | Hero Section, Grid Layout, Bento Grid, Masonry Layout, Sidebar Layout, Sticky Header, Split Layout, Aspect Ratio, Resizable, Scroll Area, Separator, Direction, App Shell, Container, Stack | 15 |
-| Navigation & Menu | 어디로 가고 무엇을 실행하나 | Tabs, Breadcrumb, Navigation Menu, Menubar, Dropdown Menu, Context Menu, Command, Stepper, Outline, Toolbar | 10 |
+| Layout | 페이지 뼈대와 영역 배치 | Hero Section, Grid Layout, Bento Grid, Masonry Layout, Sidebar Layout, Sticky Header, Split Layout, Aspect Ratio, Resizable, Scroll Area, Separator, Direction, App Shell, Container, Stack, Hybrid Header, Scroll Shadows, Full-Bleed, Scroll Progress, Sticky Action Bar, FAB | 21 |
+| Navigation & Menu | 어디로 가고 무엇을 실행하나 | Tabs, Breadcrumb, Navigation Menu, Menubar, Dropdown Menu, Context Menu, Command, Stepper, Outline, Toolbar, Navigation Rail, Skip Link, Bottom Tab Bar | 13 |
 | Overlay | 현재 화면 위에 뜨는 층 | Modal Dialog, Drawer, Popover, Hover Card, Tooltip, Lightbox | 6 |
-| Form & Input | 값을 입력하고 고르는 것 | Button, Button Group, Toggle, Toggle Group, Input, Input Group, Input OTP, Textarea, Label, Field, Checkbox, Radio Group, Switch, Slider, Select, Editable Combobox, Calendar, Date Picker, Multi Selector, Tokenizer, Number Input, File Input, Power Search, Rich Text Editor, Selectable Card | 25 |
-| Data Display | 정보를 보여 주는 것 | Accordion, Collapsible, Carousel, Avatar, Badge, Kbd, Item, Table, Data Table, Chart, Code Block, Typography, Clickable Card, Token, Description List, Tree View, Overflow List, Timestamp, Bulk Action Bar | 19 |
-| State & Feedback | 기다림·비어 있음·실패·반응 | Loading State, Empty State, Error State, Alert, Micro-interaction, Status Dot, Visually Hidden | 7 |
-| Chat (AI) | AI 채팅 화면의 부품 | Message, Bubble, Message Scroller, Attachment, Marker, Trace, Questionnaire, Chat Composer, Citation | 9 |
+| Form & Input | 값을 입력하고 고르는 것 | Button, Button Group, Toggle, Toggle Group, Input, Input Group, Input OTP, Textarea, Label, Field, Checkbox, Radio Group, Switch, Slider, Select, Editable Combobox, Calendar, Date Picker, Multi Selector, Tokenizer, Number Input, File Input, Power Search, Rich Text Editor, Selectable Card, Slash Command Menu, Formatting Toolbar, Inline Edit, Split Button, Hold to Confirm, Rule Builder, Range Slider, Color Picker, Wheel Picker, Date Range Picker, Image Cropper | 36 |
+| Data Display | 정보를 보여 주는 것 | Accordion, Collapsible, Carousel, Avatar, Badge, Kbd, Item, Table, Data Table, Chart, Code Block, Typography, Clickable Card, Token, Description List, Tree View, Overflow List, Timestamp, Bulk Action Bar, Before-After Slider, Diff Viewer, Marquee Selection, Minimap, Virtualized List, Sortable List, Kanban Board, Activity Timeline, Callout, Icon Names | 29 |
+| State & Feedback | 기다림·비어 있음·실패·반응 | Loading State, Empty State, Error State, Alert, Micro-interaction, Status Dot, Visually Hidden, Optimistic UI, Delayed Spinner | 9 |
+| Gesture | 밀고 당기는 터치·포인터 동작 | Pull to Refresh, Swipe to Delete, Swipe to Dismiss | 3 |
+| Chat (AI) | AI 채팅 화면의 부품 | Message, Bubble, Message Scroller, Attachment, Marker, Trace, Questionnaire, Chat Composer, Citation, Tool Approval, Canvas Split View, Inline AI | 12 |
 
-합계 91장.
+합계 129장.
 
 **이미 알아서 뺀 것**: Responsive Layout, Card Layout(shadcn Card 포함), Toast / Snackbar(shadcn Toast 포함), Pagination / Infinite Scroll(shadcn Pagination 포함), Hover Effect (2026-11-22). 다른 카드에서 이 이름이 나오면 설명 없이 그대로 쓴다.
 
@@ -153,6 +154,54 @@
 - **관계**: Stack은 한 축을 사용하고, Grid Layout은 행과 열을 함께 정할 수 있다.
 - **출처**: [원문](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_flexible_box_layout/Basic_concepts_of_flexbox)
 
+### Hybrid Header *(추가)*
+- **무엇**: 아래로 스크롤할 때는 화면을 가리지 않도록 숨고, 위로 스크롤하면 다시 나타나는 헤더다.
+- **데모**: 긴 글 목록을 아래로 내리면 헤더가 위로 접히고, 조금만 위로 올리면 즉시 나타난다. 키보드로 헤더 내부에 포커스가 가면 숨지 않고 드러난다.
+- **요청 예문**: "상단 바를 Hybrid Header로 만들어서 아래 스크롤 시 숨기고 위로 스크롤하면 다시 보여 줘."
+- **구현**: `position: sticky` 또는 `fixed` + 스크롤 방향(`deltaY`) 감지 + `transform: translateY(-100%)`
+- **관계**: Sticky Header(항상 상단에 고정)의 변형. 별칭: Smart Header, Headroom
+- **출처**: [MDN position: sticky](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/position)
+
+### Scroll Shadows *(추가)*
+- **무엇**: 스크롤 가능한 영역에서 더 볼 내용이 남아 있는 쪽 가장자리에만 옅은 그림자를 표시하는 기법이다.
+- **데모**: 가로 또는 세로로 넘치는 목록을 스크롤하면, 맨 위에서는 아래쪽 그림자만 보이고 중간에서는 양쪽, 맨 아래에서는 위쪽 그림자만 남는다.
+- **요청 예문**: "긴 표나 가로 탭에 Scroll Shadows를 넣어서 더 스크롤할 내용이 있는지 한눈에 알게 해 줘."
+- **구현**: CSS `background-attachment: local, scroll` 트릭 또는 CSS Scroll-driven Animations(`animation-timeline: scroll()`)
+- **관계**: Scroll Area의 사용성을 높이는 보조 패턴
+- **출처**: [MDN background-attachment](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/background-attachment)
+
+### Full-Bleed *(추가)*
+- **무엇**: 본문 `Container`의 최대 너비를 뚫고 화면 양끝까지 꽉 채워 배치하는 기법이다.
+- **데모**: 중앙 정렬된 좁은 글 사이에 사진이나 배너 하나만 `Full-Bleed` 토글을 켜서 뷰포트 끝까지 넓혀 비교한다.
+- **요청 예문**: "본문은 max-width 720px Container에 두고, 중간 배너 섹션만 Full-Bleed로 화면 끝까지 채워 줘."
+- **구현**: CSS Grid의 `grid-column: 1 / -1` 트랙 구조 또는 `width: 100vw; margin-inline: calc(50% - 50vw)`
+- **관계**: Container의 반대 배치 규칙
+- **출처**: [MDN CSS Grid Layout](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout)
+
+### Scroll Progress *(추가)*
+- **무엇**: 페이지나 문서를 얼마나 읽었는지 상단 가장자리에 얇은 막대로 보여 주는 진행 표시다.
+- **데모**: 미니 문서 영역을 스크롤하면 상단 막대의 너비(`scaleX`)가 0%에서 100%까지 실시간으로 채워진다.
+- **요청 예문**: "아티클 최상단에 현재 읽기 위치를 알려 주는 Scroll Progress 바를 붙여 줘."
+- **구현**: `transform: scaleX()` + `transform-origin: left` + CSS `animation-timeline: scroll()` 또는 GSAP `scrollTrigger: { scrub }`
+- **관계**: Progress Bar의 변형이자 `Motion · Scroll Scrub`의 입문 사례
+- **출처**: [MDN animation-timeline](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/animation-timeline)
+
+### Sticky Action Bar *(추가)*
+- **무엇**: 모바일이나 좁은 화면에서 가격·상태 요약과 핵심 CTA 버튼을 화면 하단에 항상 고정해 두는 막대다.
+- **데모**: 상품 상세를 아래로 내려도 하단에 "총 39,000원 / 구매하기" 바가 고정된다. 키보드 포커스가 바에 닿으면 가려지지 않도록 여백을 확보한다.
+- **요청 예문**: "모바일 상품 페이지 하단에 가격과 구매 버튼을 담은 Sticky Action Bar를 고정해 줘."
+- **구현**: `position: sticky; bottom: 0` 또는 `fixed`, `env(safe-area-inset-bottom)` 여백
+- **관계**: Sticky Header의 하단 대칭. FAB(Floating Action Button)와 비교하면 요약 정보와 주 CTA를 함께 담을 때 쓴다
+- **출처**: [MDN env() safe-area-inset](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/env)
+
+### FAB (Floating Action Button) *(추가)*
+- **무엇**: 화면 위 우측 하단에 둥글게 떠 있어서 그 화면의 가장 대표적인 생성·실행 동작을 맡는 버튼이다.
+- **데모**: 목록을 스크롤해도 우측 하단 "+ 새 글" FAB가 유지된다. 확장형(Extended FAB: 아이콘 + 라벨)과 기본형(아이콘만)을 전환해 본다.
+- **요청 예문**: "모바일 화면 우측 하단에 새 메모를 추가하는 FAB를 띄워 줘."
+- **구현**: `position: fixed`, 높은 z-index와 `Style · Elevation`, 아이콘 전용이면 `aria-label` 필수
+- **관계**: Sticky Action Bar와 비교(단일 대표 액션은 FAB, 가격·요약이 동반되면 Sticky Action Bar)
+- **출처**: [Material Design 3 FAB](https://m3.material.io/components/floating-action-button/overview)
+
 ---
 
 ## Navigation & Menu
@@ -239,6 +288,30 @@
 - **구현**: role="toolbar", aria-label, roving tabindex
 - **관계**: Toolbar는 작업 맥락과 키보드 이동 규칙을 갖고, Button Group은 관련 버튼을 한 묶음으로 표시한다.
 - **출처**: [원문](https://www.w3.org/WAI/ARIA/apg/patterns/toolbar/)
+
+### Navigation Rail *(추가)*
+- **무엇**: 태블릿이나 중간 크기 화면 왼쪽에 붙는 얇은 세로 아이콘 탐색 막대다.
+- **데모**: 화면 폭 슬라이더로 데스크톱(Sidebar Layout) → 태블릿(Navigation Rail) → 모바일(Bottom Tab Bar)로 바뀌는 전환을 확인한다.
+- **요청 예문**: "중간 뷰포트에서는 사이드바 대신 아이콘 중심의 Navigation Rail로 줄여 줘."
+- **구현**: `<nav>` + 세로 Flex, `aria-current="page"`, 80px 내외 고정 너비
+- **관계**: Sidebar Layout과 Bottom Tab Bar 사이를 잇는 반응형 탐색 패턴
+- **출처**: [Material Design 3 Navigation Rail](https://m3.material.io/components/navigation-rail/overview)
+
+### Skip Link *(추가)*
+- **무엇**: 평소에는 숨겨져 있다가 키보드 `Tab` 키를 처음 눌렀을 때 나타나, 반복되는 상단 메뉴를 건너뛰고 본문으로 바로 이동하게 하는 링크다.
+- **데모**: 데모 프레임 안에서 `Tab` 키를 누르면 좌측 상단에 "본문으로 건너뛰기" 버튼이 나타나고, Enter를 누르면 본문 영역으로 포커스가 이동한다.
+- **요청 예문**: "페이지 최상단에 키보드 사용자용 Skip Link를 넣어서 헤더 메뉴를 건너뛰게 해 줘."
+- **구현**: `<a href="#main">` + `.sr-only` + `:focus-visible` 시 화면에 노출, 대상 요소에 `tabindex="-1"` 또는 포커스 가능 처리
+- **관계**: Visually Hidden의 대표적 실전 활용 사례
+- **출처**: [W3C WAI Skip Links](https://www.w3.org/WAI/WCAG21/Techniques/general/G1)
+
+### Bottom Tab Bar *(추가)*
+- **무엇**: 모바일 화면 하단에 고정되어 앱의 최상위 화면 3~5개를 엄지손가락으로 오가는 탐색 막대다.
+- **데모**: 홈 / 검색 / 알림 / 내 정보 4개 탭을 누르면 본문과 활성 탭 표시가 즉시 바뀐다. 뱃지 개수도 함께 표시한다.
+- **요청 예문**: "모바일 뷰포트에서는 상단 메뉴 대신 4개 메뉴가 들어간 Bottom Tab Bar를 하단에 고정해 줘."
+- **구현**: `<nav>` + `position: fixed; bottom: 0`, `aria-current="page"`, `env(safe-area-inset-bottom)`
+- **관계**: Sidebar Layout·Navigation Rail의 모바일 대응 형태
+- **출처**: [Apple HIG Tab Bars](https://developer.apple.com/design/human-interface-guidelines/tab-bars)
 
 ---
 
@@ -507,6 +580,94 @@
 - **관계**: Radio Group의 선택 의미를 유지하면서 각 선택지에 카드 크기의 클릭 영역을 제공한다.
 - **출처**: [원문](https://www.w3.org/WAI/ARIA/apg/patterns/radio/)
 
+### Slash Command Menu *(추가)*
+- **무엇**: 문서 편집기 본문에서 `/`를 입력했을 때 커서 바로 아래에 뜨는 블록·기능 삽입 메뉴다.
+- **데모**: 편집 영역에서 `/`를 치고 `he` 등을 입력하면 필터링된 블록 목록(제목, 표, 콜아웃)이 뜨고, 방향키와 Enter로 즉시 본문에 삽입된다.
+- **요청 예문**: "에디터에 `/`를 누르면 블록을 고를 수 있는 Slash Command Menu를 붙여 줘."
+- **구현**: 커서 좌표 계산(`Selection.getRangeAt(0).getBoundingClientRect()`), 필터링 Popover, 키보드 화살표 탐색
+- **관계**: Command(전역 `⌘K` 팔레트)와 구분된다. Slash Command Menu는 *편집 중인 커서 문맥* 안에서 동작한다
+- **출처**: [WAI-ARIA Listbox Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/listbox/)
+
+### Formatting Toolbar *(추가)*
+- **무엇**: 본문 텍스트를 드래그로 선택했을 때 선택 영역 바로 위에 떠오르는 서식 도구 막대다.
+- **데모**: 문장의 일부 단어를 드래그하거나 키보드 `Shift+화살표`로 선택하면 굵게·기울임·링크 버튼이 담긴 작은 바가 위에 나타난다.
+- **요청 예문**: "텍스트를 선택하면 바로 위에 굵게·링크·하이라이트 버튼이 뜨는 Formatting Toolbar를 넣어 줘."
+- **구현**: `Selection` API로 선택 범위 좌표 계산 + 플로팅 Popover, `role="toolbar"`
+- **관계**: Toolbar의 플로팅 변형. 별칭: Bubble Menu, Floating Toolbar
+- **출처**: [MDN Selection API](https://developer.mozilla.org/en-US/docs/Web/API/Selection)
+
+### Inline Edit *(추가)*
+- **무엇**: 수정 화면으로 이동하거나 별도 모달을 열지 않고, 텍스트를 클릭해 그 자리에서 바로 입력창으로 바꿔 편집·저장하는 패턴이다.
+- **데모**: 프로젝트 제목을 클릭하면 입력창으로 바뀌고, `Enter`로 저장하거나 `Esc`로 원래 텍스트로 되돌린다.
+- **요청 예문**: "카드 제목을 클릭하면 그 자리에서 바로 수정할 수 있게 Inline Edit으로 만들어 줘."
+- **구현**: 읽기/편집 상태 전환, 포커스 자동 이동, `Enter` 저장·`Esc` 취소
+- **관계**: Input의 문맥 통합 패턴. 별칭: Click-to-Edit
+- **출처**: [Carbon Inline Edit](https://carbondesignsystem.com/components/inline-loading/usage/)
+
+### Split Button *(추가)*
+- **무엇**: 왼쪽의 기본 실행 버튼과 오른쪽의 보조 옵션 드롭다운 화살표를 하나로 붙인 복합 버튼이다.
+- **데모**: "저장"을 누르면 즉시 저장되고, 옆 `▾` 화살표를 누르면 "다른 이름으로 저장 / 템플릿으로 저장" 메뉴가 열린다.
+- **요청 예문**: "보내기 버튼을 Split Button으로 만들어서 기본은 즉시 전송, 옆 화살표에서는 예약 전송을 고르게 해 줘."
+- **구현**: 두 개의 독립 `<button>`을 `Button Group`으로 인접 배치, 보조 버튼에 `aria-haspopup="menu"`, `aria-expanded`
+- **관계**: Button Group과 Dropdown Menu의 결합
+- **출처**: [WAI-ARIA Menu Button](https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/)
+
+### Hold to Confirm *(추가)*
+- **무엇**: 한 번 잘못 눌러서 큰일이 나지 않도록, 버튼을 일정 시간(예: 1.5초) 길게 눌러 게이지가 다 차야 실행되는 확인 패턴이다.
+- **데모**: "계정 초기화" 버튼을 누르고 있으면 배경 게이지가 왼쪽에서 오른쪽으로 차오른다. 중간에 떼면 취소되고, 끝까지 누르면 완료된다.
+- **요청 예문**: "중요한 삭제 버튼은 실수를 막기 위해 1.5초 동안 길게 눌러야 실행되는 Hold to Confirm으로 만들어 줘."
+- **구현**: `onPointerDown` / `onKeyDown(Space/Enter)` 타이머 + `requestAnimationFrame` 진행률 + `onPointerUp`/`onPointerLeave` 시 초기화
+- **관계**: Modal Dialog(확인 창) 없이 단일 버튼 안에서 실수를 방지하는 대안
+- **출처**: [MDN Pointer Events](https://developer.mozilla.org/en-US/docs/Web/API/Pointer_events)
+
+### Rule Builder *(추가)*
+- **무엇**: 필드·연산자·값 조합과 `AND` / `OR` 조건 그룹을 중첩해 복잡한 필터 규칙을 시각적으로 조립하는 UI다.
+- **데모**: `[상태] [같음] [활성]` 행 아래에 조건 추가 버튼을 누르거나, `AND/OR` 토글을 바꿔 하단 대상 개수가 달라지는 걸 확인한다.
+- **요청 예문**: "세그먼트 필터를 AND/OR 조건을 중첩할 수 있는 Rule Builder로 구현해 줘."
+- **구현**: 재귀 트리 데이터 모델(`group | rule`), 행 추가/삭제, Select + Input 조합
+- **관계**: Power Search의 구조화된 확장형. 별칭: Query Builder, Condition Builder
+- **출처**: [PatternFly Query Builder / Filter](https://www.patternfly.org/patterns/filters/)
+
+### Range Slider *(추가)*
+- **무엇**: 한 막대 위에 최솟값과 최댓값 핸들 두 개를 두어 값의 **구간(범위)**을 고르는 입력이다.
+- **데모**: 가격 필터에서 왼쪽 핸들(최소)과 오른쪽 핸들(최대)을 드래그하거나 키보드 방향키로 움직여 2만 원~8만 원 구간을 맞춘다.
+- **요청 예문**: "가격 필터를 최소·최대 두 개의 핸들이 있는 Range Slider로 만들어 줘."
+- **구현**: 두 개의 `role="slider"` + 각각의 `aria-valuemin`/`aria-valuemax`/`aria-valuenow`
+- **관계**: Slider(단일 값)의 변형
+- **출처**: [WAI-ARIA Multi-Thumb Slider](https://www.w3.org/WAI/ARIA/apg/patterns/slider-multithumb/)
+
+### Color Picker *(추가)*
+- **무엇**: 색상 스펙트럼, 견본 팔레트, 또는 HEX/RGB 수치 입력을 통해 색을 고르는 입력이다.
+- **데모**: 스펙트럼 영역에서 포인터로 색을 고르거나 하단 프리셋 스와치, HEX 입력칸을 바꿔 실시간 미리보기를 확인한다.
+- **요청 예문**: "브랜드 테마 색상을 고를 수 있는 팔레트와 HEX 입력이 함께 있는 Color Picker를 넣어 줘."
+- **구현**: 네이티브 `<input type="color">` 또는 2D Canvas/HSV 스펙트럼 + HEX/HSL 동기화
+- **관계**: Text Contrast 데모의 색상 선택기로도 쓰인다
+- **출처**: [MDN input type="color"](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/color)
+
+### Wheel Picker *(추가)*
+- **무엇**: 원통형 세로 바퀴를 위아래로 굴려 가운데 선택선에 걸리는 날짜·시간·옵션을 고르는 모바일식 선택기다.
+- **데모**: 시/분 두 개 열을 위아래로 스크롤하거나 버튼으로 한 칸씩 넘겨 가운데 강조 줄에 맞춘다.
+- **요청 예문**: "모바일 시간 선택 UI를 스크롤로 맞춰지는 Wheel Picker로 만들어 줘."
+- **구현**: `scroll-snap-type: y mandatory`, 중앙 선택선 오버레이, `perspective` + `rotateX` 원근 처리(선택)
+- **관계**: Select·Time Picker의 모바일 터치 특화 변형. `Motion · Scroll Snap` 활용
+- **출처**: [Apple HIG Pickers](https://developer.apple.com/design/human-interface-guidelines/pickers)
+
+### Date Range Picker *(추가)*
+- **무엇**: 달력에서 시작 날짜와 종료 날짜를 연속으로 클릭해 기간을 고르는 입력이다.
+- **데모**: 시작일을 누르고 마우스를 다른 날짜 위에 올리면 사이의 날짜들이 미리 하이라이트되고, 두 번째 클릭으로 구간이 확정된다.
+- **요청 예문**: "체크인·체크아웃 날짜를 한 달력에서 이어서 고르는 Date Range Picker를 넣어 줘."
+- **구현**: `startDate` / `endDate` / `hoverDate` 상태, 구간 내 날짜 `aria-selected` 표시
+- **관계**: Date Picker(단일 날짜)의 변형
+- **출처**: [React Aria DateRangePicker](https://react-spectrum.adobe.com/react-aria/DateRangePicker.html)
+
+### Image Cropper *(추가)*
+- **무엇**: 업로드한 이미지를 정해진 비율(1:1, 16:9 등) 프레임에 맞춰 확대·이동해 잘라내는 도구다.
+- **데모**: 샘플 사진을 드래그해 위치를 맞추고 확대 슬라이더와 비율 토글(1:1 / 16:9)로 잘릴 영역을 확인한다.
+- **요청 예문**: "프로필 사진 업로드 후 1:1 비율로 자를 수 있는 Image Cropper를 붙여 줘."
+- **구현**: 오버레이 마스크(어두운 바깥 영역) + 포인터 드래그/줌 + `<canvas>` `drawImage()`로 결과 추출
+- **관계**: File Input의 후속 편집 단계
+- **출처**: [MDN Canvas drawImage](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/drawImage)
+
 ---
 
 ## Data Display
@@ -666,6 +827,86 @@
 - **관계**: Data Table은 선택 상태를 관리하고, Bulk Action Bar는 선택 항목에 적용하는 명령을 제공한다.
 - **출처**: [원문](https://react-spectrum.adobe.com/react-spectrum/ActionBar.html)
 
+### Before-After Slider *(추가)*
+- **무엇**: 같은 위치에 겹쳐진 두 이미지 사이의 구분선을 좌우로 드래그해 전후 차이를 비교하는 UI다.
+- **데모**: 가운데 세로 손잡이를 드래그하거나 좌우 화살표 키로 이동해 "보정 전 / 보정 후" 이미지를 비교한다.
+- **요청 예문**: "이미지 두 장을 가운데 핸들로 좌우 비교할 수 있는 Before-After Slider를 만들어 줘."
+- **구현**: 두 이미지를 `position: absolute`로 겹치고 위쪽 이미지에 `clip-path: inset(0 calc(100% - var(--pos)) 0 0)` 적용, `role="slider"`
+- **관계**: Image 비교 전용 Slider 변형
+- **출처**: [MDN clip-path](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/clip-path)
+
+### Diff Viewer *(추가)*
+- **무엇**: 코드나 문서의 변경 전후를 줄 단위로 비교해 추가(`+`)와 삭제(`-`)를 나란히(Split) 또는 한 줄씩(Unified) 보여 주는 화면이다.
+- **데모**: 짧은 코드 스니펫의 변경 내역을 "Split / Unified" 토글로 전환해 본다. 색뿐 아니라 `+` / `-` 기호와 취소선으로 차이를 구분한다.
+- **요청 예문**: "버전 비교 화면을 Split/Unified 전환이 가능한 Diff Viewer로 만들어 줘."
+- **구현**: LCS 기반 줄 비교, `<ins>` / `<del>` 시맨틱 태그, 색각 이상 대응 기호(`+`/`-`)
+- **관계**: Code Block의 비교 확장형
+- **출처**: [MDN del / ins](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/del)
+
+### Marquee Selection *(추가)*
+- **무엇**: 빈 공간에서 마우스를 눌러 드래그하면 반투명 사각형이 그려지고, 그 안에 닿은 여러 항목을 한꺼번에 선택하는 패턴이다.
+- **데모**: 격자로 놓인 카드 9개 사이의 빈 공간에서 드래그 박스를 그리면 닿은 카드들이 즉시 선택 상태로 바뀐다.
+- **요청 예문**: "캔버스나 파일 목록에서 빈 공간을 드래그해 여러 개를 고르는 Marquee Selection을 구현해 줘."
+- **구현**: 시작점/현재점 좌표로 선택 박스 계산(`min/max`), 각 아이템의 `getBoundingClientRect()` 교차 판정
+- **관계**: Bulk Action Bar로 이어지는 다중 선택 방식. 별칭: Lasso Selection, Rubber-band Selection (`Motion · Marquee`와 다른 개념)
+- **출처**: [MDN Element.getBoundingClientRect](https://developer.mozilla.org/en-US/docs/Web/API/Element/getBoundingClientRect)
+
+### Minimap *(추가)*
+- **무엇**: 화면에 다 들어오지 않는 큰 캔버스나 긴 코드의 전체 축소도를 한구석에 띄우고, 현재 보고 있는 영역을 사각형으로 표시하는 탐색기다.
+- **데모**: 큰 노드 캔버스를 스크롤/패닝하면 우측 하단 Minimap의 뷰포트 사각형이 같이 움직이고, Minimap 위를 클릭해 원하는 위치로 점프한다.
+- **요청 예문**: "노드 에디터 우측 하단에 현재 뷰포트 위치가 보이는 Minimap을 달아 줘."
+- **구현**: 전체 영역과 뷰포트의 비율 계산, 축소 SVG/Canvas 렌더링, 클릭·드래그 좌표 역변환
+- **관계**: Outline(글 목차)의 공간·캔버스 버전
+- **출처**: [MDN SVG viewBox](https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Attribute/viewBox)
+
+### Virtualized List *(추가)*
+- **무엇**: 수천~수만 개의 항목이 있을 때 DOM에는 **현재 화면에 보이는 줄과 약간의 여유분만** 그려 성능을 유지하는 목록 패턴이다.
+- **데모**: 10,000개 항목 목록을 스크롤하면서 실제 DOM 노드 수(예: 18개 유지)와 전체 스크롤 높이(400,000px)가 어떻게 유지되는지 실시간 카운터로 본다.
+- **요청 예문**: "1만 건이 넘는 로그 목록을 Virtualized List로 구현해서 스크롤이 버벅이지 않게 해 줘."
+- **구현**: 전체 높이 컨테이너 + `scrollTop` 기준 시작/끝 인덱스 계산 + `transform: translateY()` 위치 보정(Windowing)
+- **관계**: Data Table·Scroll Area의 대용량 성능 패턴. 별칭: Windowing, Virtual Scrolling
+- **출처**: [MDN Intersection Observer / Performance](https://developer.mozilla.org/en-US/docs/Web/Performance)
+
+### Sortable List *(추가)*
+- **무엇**: 각 항목의 드래그 손잡이를 잡거나 키보드로 위아래 순서를 직접 바꾸는 목록이다.
+- **데모**: 할 일 4개 항목의 손잡이(Grip)를 드래그해 순서를 바꾼다. 각 항목에 포커스 후 `Space` + 위/아래 화살표로도 순서를 옮길 수 있다.
+- **요청 예문**: "우선순위 목록을 드래그와 키보드로 순서를 바꿀 수 있는 Sortable List로 만들어 줘."
+- **구현**: Pointer Events 또는 HTML Drag and Drop API + `aria-live` 순서 변경 안내
+- **관계**: Kanban Board(여러 열 간 이동)의 단일 열 버전
+- **출처**: [W3C ARIA Drag-and-Drop / Reorder](https://www.w3.org/WAI/ARIA/apg/patterns/listbox/)
+
+### Kanban Board *(추가)*
+- **무엇**: 할 일·진행 중·완료처럼 상태별 세로 열을 나란히 두고, 카드를 열 사이로 옮겨 상태를 바꾸는 보드다.
+- **데모**: 3개 상태 열에 놓인 카드를 다른 열로 드래그하거나 카드 메뉴의 "다음 단계로 이동"으로 옮긴다.
+- **요청 예문**: "작업 상태(할 일 / 진행 / 완료)별로 카드를 옮길 수 있는 Kanban Board를 만들어 줘."
+- **구현**: 열별 상태 그룹핑 + 카드 이동(드래그 및 키보드 대안 버튼), 각 열의 건수 표시
+- **관계**: Sortable List의 다중 열 확장
+- **출처**: [Atlassian Design Kanban / Board](https://atlassian.design/)
+
+### Activity Timeline *(추가)*
+- **무엇**: 주문 배송 단계나 작업 이력처럼 사건을 시간순 세로 선 위에 점과 내용으로 나열하는 목록이다.
+- **데모**: "주문 접수 → 결제 완료 → 배송 중 → 배송 완료" 4단계를 세로 선으로 연결하고, 완료/현재/대기 상태를 아이콘과 텍스트로 구분한다.
+- **요청 예문**: "주문 내역 아래에 시간순으로 이력을 보여 주는 Activity Timeline을 넣어 줘."
+- **구현**: `<ol>` 순서 목록 + CSS 가상 요소(`::before`) 세로 연결선 + `<time>` 요소
+- **관계**: `Motion · Timeline`(GSAP 애니메이션 시퀀스)과 이름은 비슷하지만, Activity Timeline은 *시간순 데이터 목록*이다
+- **출처**: [MDN time element](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/time)
+
+### Callout *(추가)*
+- **무엇**: 문서나 설명 본문 중간에 배경색과 왼쪽 테두리, 아이콘으로 구분해 띄워 주는 참고·주의·팁 상자다.
+- **데모**: 문서 본문 사이에 놓인 `참고(Note) / 팁(Tip) / 주의(Warning)` 3종 Callout을 전환해 본다.
+- **요청 예문**: "가이드 본문 중간에 주의사항을 강조하는 노란색 Callout 박스를 넣어 줘."
+- **구현**: `<aside>` 또는 `div` + 왼쪽 강조 테두리(`border-inline-start`), 닫기 버튼 없이 문서 흐름에 고정
+- **관계**: Alert(시스템/상태 알림)와 구분된다. Callout은 *문서 콘텐츠의 일부*다
+- **출처**: [MDN aside element](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/aside)
+
+### Icon Names *(추가)*
+- **무엇**: 모양은 익숙하지만 AI나 팀원에게 말로 시킬 때 정확한 이름이 헷갈리는 UI 아이콘 11종 모음이다.
+- **데모**: 11개 아이콘 격자(`Hamburger` ≡, `Kebab` ⋮, `Meatballs` ⋯, `Bento` 9사각형, `Waffle` 9점, `Chevron` ›, `Caret` ▾, `Grip` 6점 드래그 핸들, `Doner` 필터 줄, `Sliders` 설정 노브, `Sparkles` AI)를 클릭하면 이름·용도·복사용 키워드가 표시된다.
+- **요청 예문**: "카드 우측 상단에 더보기 `Kebab` 아이콘 버튼, 왼쪽에 순서 변경용 `Grip` 아이콘을 달아 줘."
+- **구현**: `lucide-react` 표준 아이콘명 매핑, 버튼 안에 넣을 때는 `aria-label` 필수
+- **관계**: 개별 아이콘 11개를 1장 치트시트로 통합한 카드. Menu·Sortable List·Chat(AI) 요청 시 이름을 바로 꺼내 쓴다
+- **출처**: [Lucide Icons](https://lucide.dev/icons/)
+
 ---
 
 ## State & Feedback
@@ -683,18 +924,18 @@
 
 ### Empty State *(추가)*
 - **무엇**: 조회는 **성공했지만 결과가 0건**일 때의 화면이다. 왜 비었는지와 다음 행동을 알려 준다.
-- **데모**: 필터를 극단적으로 걸면 "결과 없음" + "필터 초기화" 버튼이 뜬다. 처음 써서 비어 있는 경우("첫 프로젝트 만들기")도 함께 보여 준다.
+- **데모**: 시나리오 탭 4종으로 상황을 비교한다 — `최초 빈 화면`(첫 프로젝트 만들기) / `검색 결과 없음(no-results)`(검색어 수정 안내) / `필터 결과 없음(no-filter-results)`(필터 초기화 버튼) / `모두 처리함(all-caught-up)`(완료 상태 안내).
 - **요청 예문**: "검색 결과가 0건이면 이유와 '필터 초기화' 버튼이 있는 Empty State."
-- **구현**: 상태 분기(`loading | empty | error | data`)
-- **관계**: Error State와 비교. Empty는 *성공했는데 0건*, Error는 *실패*다
+- **구현**: 상태 분기(`loading | empty | error | data`) + 상황별 안내 문구·복구 액션
+- **관계**: Error State와 비교. Empty는 *성공했는데 0건*, Error는 *실패*다. 검색 별칭: No Results, No Filter Results, All Caught Up, Emptied State
 - **출처**: [Carbon Empty States](https://www.carbondesignsystem.com/patterns/empty-states-pattern/)
 
 ### Error State *(추가)*
-- **무엇**: 조회나 저장이 **실패**했을 때의 화면이다. 입력을 지우지 않고, 같은 자리에서 다시 시도하게 한다.
-- **데모**: "네트워크 끊기" 토글을 켠 뒤 저장하면, 입력은 유지된 채 오류 메시지와 "다시 시도" 버튼이 뜬다.
+- **무엇**: 조회나 저장이 **실패**했을 때의 화면이다. 입력을 지우지 않고, 같은 자리에서 다시 시도하거나 복구 경로를 안내한다.
+- **데모**: 시나리오 탭 4종으로 상황을 비교한다 — `요청 실패`(입력 유지 + 다시 시도) / `오프라인(offline-state)`(네트워크 끊김 배너) / `권한 없음(permission-denied)`(접근 요청 안내) / `점검 중(maintenance-page)`(복구 예정 시각 안내).
 - **요청 예문**: "조회에 실패하면 같은 자리에 오류 메시지와 '다시 시도' 버튼, 입력값은 유지."
-- **구현**: `role="alert"`, 폼 필드 오류는 `aria-invalid` + `aria-describedby`
-- **관계**: Empty State와 비교. 오류 순간의 흔들림은 후속 후보 Shake
+- **구현**: `role="alert"`, `navigator.onLine` 감지, 폼 필드 오류는 `aria-invalid` + `aria-describedby`
+- **관계**: Empty State와 비교. 오류 순간의 흔들림은 `Motion · Shake on Error`. 검색 별칭: Offline State, Permission Denied, Maintenance Page, 404 Not Found
 - **출처**: [Carbon Notification](https://carbondesignsystem.com/components/notification/usage/). 구현할 때 오류 패턴 전용 문서로 교체를 검토한다
 
 ### Alert *(shadcn)*
@@ -727,6 +968,50 @@
 - **구현**: sr-only, position: absolute, clip-path: inset(50%); display: none은 접근성 트리에서도 숨긴다
 - **관계**: Tooltip은 상호작용 후 설명을 띄우고, Visually Hidden 텍스트는 처음부터 접근 가능한 이름을 줄 수 있다.
 - **출처**: [원문](https://www.w3.org/WAI/WCAG22/Techniques/css/C7)
+
+### Optimistic UI *(추가)*
+- **무엇**: 서버 응답을 기다리지 않고 사용자의 요청이 성공할 것이라 가정해 화면을 먼저 바꾸고, 실제 요청이 실패하면 그때 원래 상태로 되돌리는(롤백) 패턴이다.
+- **데모**: 좋아요 버튼을 누르면 즉시 숫자가 올라간다. "서버 실패 시뮬레이션" 토글을 켜고 누르면 1초 뒤 숫자가 원래대로 돌아가며 오류 안내가 뜬다.
+- **요청 예문**: "좋아요 버튼은 누르자마자 즉시 반영되는 Optimistic UI로 만들고, API 실패 시 롤백해 줘."
+- **구현**: 낙관적 상태 선반영 + 에러 시 이전 스냅샷 복원(React `useOptimistic`)
+- **관계**: Loading State(기다리는 동안 스피너/스켈레톤 표시)와 대비된다. `UX · Doherty Threshold`(400ms 이하 체감 속도)를 달성하는 핵심 기법
+- **출처**: [React useOptimistic](https://react.dev/reference/react/useOptimistic)
+
+### Delayed Spinner *(추가)*
+- **무엇**: 요청이 200~400ms 안에 끝날 때는 아예 로딩 스피너를 띄우지 않고, 그 이상 길어질 때만 스피너를 보여 줘 화면 깜빡임을 막는 패턴이다.
+- **데모**: 응답 시간 슬라이더를 `150ms`와 `1,200ms`로 바꿔 "요청" 버튼을 눌러 본다. 짧은 응답에서는 스피너 없이 바로 결과가 뜬다.
+- **요청 예문**: "300ms 이내에 끝나는 조회에는 로딩 스피너가 깜빡이지 않도록 Delayed Spinner를 적용해 줘."
+- **구현**: `setTimeout(..., 300)`으로 지연 노출 + 응답 완료 시 타이머 해제(`clearTimeout`)
+- **관계**: Loading State의 UX 최적화 패턴. `UX · Doherty Threshold`와 연결
+- **출처**: [Nielsen Norman Group Response Times](https://www.nngroup.com/articles/response-times-3-important-limits/)
+
+---
+
+## Gesture
+
+### Pull to Refresh *(추가)*
+- **무엇**: 목록 최상단에서 아래로 당겼다 놓으면 최신 데이터를 다시 불러오는 제스처 패턴이다.
+- **데모**: 모바일 피드 목록 상단을 아래로 당기면 임계점(threshold)에서 아이콘이 돌고, 놓으면 새 항목이 추가된다. 데스크톱을 위해 "새로고침" 버튼도 함께 둔다.
+- **요청 예문**: "모바일 피드 상단을 아래로 당기면 최신 글을 불러오는 Pull to Refresh를 넣어 줘."
+- **구현**: `overscroll-behavior-y: contain`, 포인터 `pointerdown`/`pointermove` 당김 거리 계산, 임계점 도달 시 햅틱/시각 전환
+- **관계**: Loading State의 제스처 트리거
+- **출처**: [MDN overscroll-behavior](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/overscroll-behavior)
+
+### Swipe to Delete *(추가)*
+- **무엇**: 목록의 한 행을 옆으로 밀어 삭제나 보관 같은 행 단위 액션을 드러내거나 실행하는 제스처다.
+- **데모**: 메일 항목을 왼쪽으로 드래그하면 빨간 "삭제" 버튼이 드러난다. 키보드 사용자를 위해 항목 우측의 삭제 버튼으로도 같은 동작을 실행할 수 있다.
+- **요청 예문**: "모바일 알림 목록에서 항목을 왼쪽으로 밀면 삭제 버튼이 나오는 Swipe to Delete를 구현해 줘."
+- **구현**: 수평 포인터 드래그(`touch-action: pan-y`) + `transform: translateX()`, 실수 방지를 위한 Undo 연계 권장
+- **관계**: `Swipe to Dismiss`는 시트·알림 자체를 닫고, `Swipe to Delete`는 목록 항목의 데이터를 지운다
+- **출처**: [MDN touch-action](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/touch-action)
+
+### Swipe to Dismiss *(추가)*
+- **무엇**: 화면 위에 떠 있는 바텀 시트, 토스트, 모달 카드를 아래나 옆으로 밀어 닫는 제스처다.
+- **데모**: 열린 바텀 시트의 상단 핸들을 아래로 일정 거리 이상 밀면 부드럽게 닫히고, 조금만 밀고 놓으면 원래 자리로 되돌아온다.
+- **요청 예문**: "모바일 바텀 시트를 아래로 스와이프해서 닫을 수 있게 Swipe to Dismiss를 넣어 줘."
+- **구현**: 포인터 속도/거리 임계값 판정 + `Motion · Spring`으로 스냅 복귀 또는 닫힘
+- **관계**: Drawer(Bottom Sheet)의 닫기 제스처
+- **출처**: [Apple HIG Sheets](https://developer.apple.com/design/human-interface-guidelines/sheets)
 
 ---
 
@@ -809,3 +1094,27 @@
 - **구현**: 인용·참고 표시, 설명 있는 링크나 버튼, 미리보기 Popover
 - **관계**: Citation은 근거를 연결하는 의미를 갖고, Popover는 근거 미리보기를 여는 UI다.
 - **출처**: [원문](https://elements.ai-sdk.dev/components/inline-citation)
+
+### Tool Approval *(추가)*
+- **무엇**: AI 에이전트가 메일 발송·파일 삭제·결제 같은 외부 작업을 실행하기 전에 사용자에게 작업 내용을 보여 주고 승인·거절을 받는 UI다.
+- **데모**: 에이전트가 "이메일 3건 발송" 도구를 호출하려 하면 실행이 일시 중지되고, 대상·내용 미리보기와 "승인 / 거절" 버튼이 뜬다.
+- **요청 예문**: "에이전트가 외부 API를 호출하기 전에 파라미터를 보여 주고 확인받는 Tool Approval 카드를 넣어 줘."
+- **구현**: 에이전트 실행 상태(`pending_approval | approved | rejected`), 작업 상세 표시, 비가역 작업 강조
+- **관계**: Trace(에이전트 단계 기록)의 개입 지점, Confirmation Dialog의 AI 에이전트 전용 형태
+- **출처**: [Anthropic Building Effective Agents](https://www.anthropic.com/engineering/building-effective-agents)
+
+### Canvas Split View *(추가)*
+- **무엇**: 왼쪽에서는 AI와 대화를 이어가고, 오른쪽 분할 패널에서는 AI가 생성한 문서·코드를 직접 선택해 수정하는 협업 화면이다.
+- **데모**: 왼쪽 채팅에서 "문단 다듬어 줘"를 누르면 오른쪽 문서 패널의 해당 부분만 하이라이트되며 실시간으로 바뀐다.
+- **요청 예문**: "채팅과 AI가 작성한 코드/문서를 나란히 편집할 수 있는 Canvas Split View 레이아웃을 만들어 줘."
+- **구현**: Resizable Split Layout + 채팅 상태와 문서 상태 양방향 동기화
+- **관계**: Split Layout + Chat Composer의 결합
+- **출처**: [OpenAI Canvas Pattern](https://openai.com/index/introducing-canvas/)
+
+### Inline AI *(추가)*
+- **무엇**: 별도의 채팅창으로 이동하지 않고, 문서나 코드 에디터 안의 커서 위치나 선택한 문장 위에서 바로 AI 명령을 호출해 결과를 반영하는 패턴이다.
+- **데모**: 본문 한 문단을 선택하고 `⌘J` 버튼(또는 "AI로 다듬기")을 누르면 문장 바로 아래 작은 입력창이 떠서 결과를 그 자리에 덮어쓴다.
+- **요청 예문**: "에디터에서 텍스트를 드래그하면 바로 AI 수정 요청을 띄우는 Inline AI 프롬프트 바를 붙여 줘."
+- **구현**: Formatting Toolbar 확장 + 선택 범위 교체(`Range.deleteContents` / diff 미리보기)
+- **관계**: Formatting Toolbar와 Slash Command Menu의 AI 결합 형태
+- **출처**: [MDN Selection API](https://developer.mozilla.org/en-US/docs/Web/API/Selection)
